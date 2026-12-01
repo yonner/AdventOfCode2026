@@ -14,4 +14,4 @@
 Test files have to start with test and so do test methods.
 The -v is to run the test verbosely 
 
-```py -m pytest test_day01.py -v```
+```py -m pytest test_day01.py -vv```

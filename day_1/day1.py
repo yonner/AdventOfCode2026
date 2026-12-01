@@ -1,6 +1,5 @@
 """Testable version of the dial puzzle solution in testExample2.py."""
 
-from itertools import count
 from pathlib import Path
 
 TOP_POSITION = 0
@@ -8,7 +7,6 @@ SECOND_POSITION = 1
 THIRD_POSITION = 2
 
 def getTopThreeNumbersAndMultiply(countDictionary):
-
     answer = countDictionary[TOP_POSITION][0] * countDictionary[SECOND_POSITION][0] * countDictionary[THIRD_POSITION][0]
 
     return answer
@@ -17,7 +15,8 @@ def by_count(item):
     """Return the count from a (key, count) pair."""
     return item[1]
 
-def solve_1(lines, direction):
+def count_items(lines, direction):
+    """Count the number of occurrences of each number in the input lines."""
     count = {}
 
     for line in lines:
@@ -34,14 +33,17 @@ def solve_1(lines, direction):
     return getTopThreeNumbersAndMultiply(sorted_count)
 
 
+def solve_1(lines):
+    return count_items(lines, direction=True)
+
+
 def solve_2(lines):
-    """Part 2 is not solved yet."""
-    return solve_1(lines, direction=False)
+    return count_items(lines, direction=False)
 
 
 def main(file_path):
     lines = Path(file_path).read_text(encoding="utf-8").splitlines()
-    print(f"Part 1 Answer: {solve_1(lines, direction=True)}")
+    print(f"Part 1 Answer: {solve_1(lines)}")
     print(f"Part 2 Answer: {solve_2(lines)}")
 
 
