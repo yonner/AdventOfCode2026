@@ -14,7 +14,6 @@ def parse_rotation(line):
         raise ValueError(f"Unknown direction in line: {line!r}")
     return direction, amount
 
-
 def rotate(position, direction, amount):
     """Return the dial position after turning left or right by amount."""
     step = -amount if direction == "L" else amount
