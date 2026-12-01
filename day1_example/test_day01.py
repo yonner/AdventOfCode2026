@@ -47,6 +47,8 @@ def test_parse_rotation_rejects_bad_lines(line):
 def test_rotate(position, direction, amount, expected):
     assert rotate(position, direction, amount) == expected
 
+def test_this_is_a_rotate():
+    assert rotate(50, "L", 50) == 0
 
 # --- solve_1 -----------------------------------------------------------------
 
